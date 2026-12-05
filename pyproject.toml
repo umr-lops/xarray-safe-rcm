@@ -9,7 +9,7 @@ dependencies = [
   "numpy",
   "xarray>=2025.08.0",
   "lxml",
-  "xmlschema",
+  "xmlschema>=4.2",
   "rioxarray",
   "fsspec",
   "pandas",

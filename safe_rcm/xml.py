@@ -4,6 +4,7 @@ import urllib.request
 from collections import deque
 
 import xmlschema
+import xmlschema.settings
 from fsspec.implementations.dirfs import DirFileSystem
 from lxml import etree
 from tlz.dicttoolz import keymap
