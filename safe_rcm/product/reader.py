@@ -10,8 +10,6 @@ from safe_rcm.product.predicates import disjunction, is_nested_array, is_scalar_
 from safe_rcm.product.utils import dictfirst, starcall
 from safe_rcm.xml import read_xml
 
-xr.set_options(use_new_combine_kwarg_defaults=True)
-
 
 @curry
 def attach_path(obj, path):
@@ -90,7 +88,7 @@ def read_product(mapper, product_path):
                         lambda obj: obj.unstack("stacked"),
                     ),
                 ),
-                curry(xr.merge),
+                curry(xr.merge, compat="override", join="exact"),
             ),
         },
         "/imageGenerationParameters/generalProcessingInformation": {
@@ -166,7 +164,9 @@ def read_product(mapper, product_path):
             "path": "/imageReferenceAttributes/geographicInformation/geolocationGrid/imageTiePoint",
             "f": compose_left(
                 curry(transformers.extract_nested_datatree)(dims="tie_points"),
-                lambda tree: xr.merge([node.ds for node in tree.subtree]),
+                lambda tree: xr.merge(
+                    [node.ds for node in tree.subtree], compat="override", join="exact"
+                ),
                 lambda ds: ds.set_index(tie_points=["line", "pixel"]),
                 lambda ds: ds.unstack("tie_points"),
             ),
@@ -213,6 +213,9 @@ def read_product(mapper, product_path):
                     dim="burst_maps",
                     combine_attrs="override",
                     compat="equals",
+                    data_vars=None,
+                    coords="minimal",
+                    join="exact",
                 ),
             ),
         },
@@ -250,6 +253,9 @@ def read_product(mapper, product_path):
                     dim="burst_maps",
                     combine_attrs="override",
                     compat="equals",
+                    data_vars=None,
+                    coords="minimal",
+                    join="exact",
                 ),
             ),
         },
@@ -284,6 +290,9 @@ def read_product(mapper, product_path):
                     dim="burst_maps",
                     combine_attrs="override",
                     compat="equals",
+                    data_vars=None,
+                    coords="minimal",
+                    join="exact",
                 ),
             ),
         },
