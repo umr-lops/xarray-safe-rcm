@@ -164,7 +164,12 @@ def open_rcm(
     )
     dss = [ds.assign_coords(pole=coord) for coord, ds in imagery_dss.items()]
     imagery = xr.concat(
-        dss, dim="pole", data_vars=None, coords="minimal", compat="override", join="exact"
+        dss,
+        dim="pole",
+        data_vars=None,
+        coords="minimal",
+        compat="override",
+        join="exact",
     )
 
     return tree.assign(
