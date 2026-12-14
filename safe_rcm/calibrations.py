@@ -62,7 +62,14 @@ def read_noise_level_file(mapper, path):
                 curry(map, _read_level),
                 curry(map, lambda ds: ds.expand_dims("sarCalibrationType")),
                 list,
-                curry(xr.combine_by_coords, combine_attrs="drop_conflicts"),
+                curry(
+                    xr.combine_by_coords,
+                    combine_attrs="drop_conflicts",
+                    data_vars=None,
+                    coords="minimal",
+                    compat="override",
+                    join="exact",
+                ),
             ),
         },
         "/perBeamReferenceNoiseLevel": {
@@ -72,7 +79,14 @@ def read_noise_level_file(mapper, path):
                 curry(map, lambda ds: ds.expand_dims("sarCalibrationType")),
                 list,
                 pad_common,
-                curry(xr.combine_by_coords, combine_attrs="drop_conflicts"),
+                curry(
+                    xr.combine_by_coords,
+                    combine_attrs="drop_conflicts",
+                    data_vars=None,
+                    coords="minimal",
+                    compat="override",
+                    join="exact",
+                ),
             ),
         },
         "/azimuthNoiseLevelScaling": {
@@ -81,7 +95,14 @@ def read_noise_level_file(mapper, path):
                 curry(map, _read_level),
                 list,
                 pad_common,
-                curry(xr.combine_by_coords, combine_attrs="drop_conflicts"),
+                curry(
+                    xr.combine_by_coords,
+                    combine_attrs="drop_conflicts",
+                    data_vars=None,
+                    coords="minimal",
+                    compat="override",
+                    join="exact",
+                ),
             ),
         },
     }
@@ -102,7 +123,15 @@ def read_noise_levels(mapper, root, fnames):
     merged = merge_with(list, *trees)
     combined = valmap(
         compose_left(
-            curry(xr.concat, dim="pole", combine_attrs="no_conflicts"),
+            curry(
+                xr.concat,
+                dim="pole",
+                combine_attrs="no_conflicts",
+                data_vars=None,
+                coords="minimal",
+                compat="override",
+                join="exact",
+            ),
             lambda x: x.assign_coords(pole=poles),
         ),
         merged,

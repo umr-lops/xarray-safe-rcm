@@ -119,7 +119,14 @@ def open_rcm(
                         curry(valmap, curry(read_xml)(mapper)),
                         curry(valmap, curry(extract_dataset, dims="coefficients")),
                         curry(valmap, lambda ds: ds["gains"].assign_attrs(ds.attrs)),
-                        lambda d: xr.concat(list(d.values()), dim="stacked"),
+                        lambda d: xr.concat(
+                            list(d.values()),
+                            dim="stacked",
+                            data_vars=None,
+                            coords="minimal",
+                            compat="override",
+                            join="exact",
+                        ),
                     ),
                     lambda obj: obj.coords,
                 ),
@@ -156,7 +163,14 @@ def open_rcm(
         resolved,
     )
     dss = [ds.assign_coords(pole=coord) for coord, ds in imagery_dss.items()]
-    imagery = xr.concat(dss, dim="pole", compat="override", coords="minimal")
+    imagery = xr.concat(
+        dss,
+        dim="pole",
+        data_vars=None,
+        coords="minimal",
+        compat="override",
+        join="exact",
+    )
 
     return tree.assign(
         {
